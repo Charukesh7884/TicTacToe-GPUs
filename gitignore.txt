@@ -1,0 +1,15 @@
+# ejecutables
+*.out
+*.exe
+
+# compilación
+build/
+bin/
+
+# objetos
+*.o
+*.obj
+
+# cuda
+*.ptx
+*.cubin

@@ -1,0 +1,13 @@
+IDIR=./
+COMPILER=nvcc
+COMPILER_FLAGS=-I$(IDIR) -I/usr/local/cuda/include -lcuda --std c++17
+BINDIR=bin
+
+.PHONY: clean build run
+
+build: tictactoe.cu
+	mkdir -p $(BINDIR)
+	$(COMPILER) $(COMPILER_FLAGS) tictactoe.cu -o $(BINDIR)/tictactoe -Wno-deprecated-gpu-targets
+
+run: build
+	./$(BINDIR)/tictactoe
